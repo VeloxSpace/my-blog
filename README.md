@@ -2,7 +2,7 @@
 
 Personal notes on VPS tinkering, networking, and software that caught my eye.
 
-Live at **https://222382.xyz**.
+Website: **https://222382.xyz**.
 
 ## Stack
 
