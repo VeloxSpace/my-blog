@@ -1,5 +1,5 @@
 ---
-title: Shelf：基于 Cloudflare Workers + D1 的轻量短链服务
+title: Shelf：用 Cloudflare Workers + D1 打造的轻量短链服务
 author: Velox
 pubDatetime: 2026-12-01T23:00:00+08:00
 slug: shelf-shortlink
@@ -44,7 +44,7 @@ Shelf 就干两件事：**把长网址转成自定义短链接，发给朋友或
 
 不用把真实 ID 写进仓库——`wrangler.toml` 里只有占位符，真实 ID 走变量，部署脚本在部署时自动填进去、建表、部署。
 
-### 方法一：Git 集成（不用装 Node.js）
+### Git 集成（不用装 Node.js）
 
 全部在网页上操作。
 
