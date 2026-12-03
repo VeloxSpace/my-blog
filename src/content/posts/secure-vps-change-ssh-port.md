@@ -1,11 +1,15 @@
 ---
 title: "[安全] 拒绝 22 号门：修改 SSH 默认端口防止扫描"
+author: Velox
 pubDatetime: 2025-11-19T21:15:00.000+08:00
-description: "默认的 22 端口是黑客的最爱。本文教你如何修改 SSH 端口，让暴力破解脚本找不到北。"
+slug: secure-vps-change-ssh-port
+featured: true
+draft: false
 tags:
   - VPS
   - Security
   - Linux
+description: "默认的 22 端口是黑客的最爱。本文教你如何修改 SSH 端口，让暴力破解脚本找不到北。"
 ---
 
 默认的 SSH 端口是 22，这也是黑客扫描脚本最喜欢攻击的目标。如果你不想让你的日志里塞满暴力破解的记录，最简单的方法就是：换个门走。
@@ -79,5 +83,3 @@ _(修改后的样子应该是这样的：)_
 ---
 
 > 本文首发于 [Velox 的极客空间](https://222382.xyz)。
-
----
