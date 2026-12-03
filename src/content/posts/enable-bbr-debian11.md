@@ -1,12 +1,16 @@
 ---
 title: "[优化] Debian 11 开启 BBR：压榨 VPS 的每一滴网络性能"
+author: Velox
 pubDatetime: 2025-11-22T15:51:00.000+08:00
-description: "Debian 11 内核已自带 BBR，只需两行命令开启，即可在复杂的网络环境中显著提升传输速度和抗丢包能力。"
+slug: enable-bbr-debian11
+featured: true
+draft: false
 tags:
   - VPS
   - Optimization
   - Linux
   - Debian
+description: "Debian 11 内核已自带 BBR，只需两行命令开启，即可在复杂的网络环境中显著提升传输速度和抗丢包能力。"
 ---
 
 VPS 到手后的第一件事，除了安全防护，就是开启 BBR。在复杂的国际网络环境中，开启 BBR 和不开启 BBR，速度体验简直是天壤之别。
