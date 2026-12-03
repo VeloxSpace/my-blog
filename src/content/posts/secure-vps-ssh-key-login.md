@@ -1,9 +1,16 @@
 ---
 title: "[安全] 终极防盗门：配置 SSH 密钥登录并禁用密码"
+author: Velox
 pubDatetime: 2025-11-20T17:11:00.000+08:00
-layout: post
+slug: secure-vps-ssh-key-login
+featured: true
+draft: false
+tags:
+  - VPS
+  - Security
+  - SSH
+  - Linux
 description: "改了端口只是隐身，密钥登录才是把门锁焊死。本文教你如何配置 SSH 密钥并彻底禁用密码登录。"
-tags: [VPS, Security, SSH, Linux]
 ---
 
 改了端口、装了 Fail2Ban 只是增加了破解难度，而 **SSH 密钥登录** 才是真正把“门锁”焊死。
@@ -134,6 +141,4 @@ mkdir -p ~/.ssh && echo "粘贴你 id_ed25519.pub 里的全部内容" >> ~/.ssh/
 
 ---
 
-> **💡 提示：** > 本文首发于我的个人博客 **[Velox 的极客空间](https://222382.xyz)**。我在那里存放了更完整的 **[拒绝 22 号门：修改 SSH 默认端口防止扫描系列教程](https://222382.xyz/posts/secure-vps-change-ssh-port/)**，排版更精美，更新也更及时，欢迎来踩踩！🚀
-
----
+> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
