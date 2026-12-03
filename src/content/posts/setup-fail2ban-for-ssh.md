@@ -1,11 +1,15 @@
 ---
 title: 配置 Fail2Ban 防止 SSH 暴力破解
+author: Velox
 pubDatetime: 2025-11-21T15:25:00.000+08:00
-description: "改了端口还不够，再加上 Fail2Ban 这个自动封禁 IP 的保安，让你的 VPS 固若金汤。"
+slug: setup-fail2ban-for-ssh
+featured: true
+draft: false
 tags:
   - VPS
   - Security
   - Linux
+description: "改了端口还不够，再加上 Fail2Ban 这个自动封禁 IP 的保安，让你的 VPS 固若金汤。"
 ---
 
 VPS 裸奔在公网上，每天都会有无数个脚本尝试暴力破解你的 SSH 密码。如果你已经修改了 SSH 默认端口（比如改为 56789），虽然能躲过大部分扫描，但加上 Fail2Ban 才是双重保险。
@@ -87,6 +91,4 @@ sudo apt-get remove --purge fail2ban -y
 
 ---
 
-> **💡 提示：** > 本文首发于我的个人博客 **[Velox 的极客空间](https://222382.xyz)**。我在那里存放了更完整的 **[赛博写作流完全体：用 TG 机器人和 Cloudflare Workers 重构我的 Astro 博客系列教程](https://222382.xyz/posts/serverless-astro-tg-workflow/)**，排版更精美，更新也更及时，欢迎来踩踩！🚀
-
----
+> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
