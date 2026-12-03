@@ -1,12 +1,16 @@
 ---
 title: "[实战] 打造 TikTok 顶级运营环境：搬瓦工 CN2 GIA + Verizon 原生 ISP 静态住宅 IP"
+author: Velox
 pubDatetime: 2026-01-29T18:20:00
-description: "实战记录：如何使用搬瓦工 DC6 机房配合 IPRoyal 定制的 Verizon 0 风控住宅 IP，解决 TikTok 0 播放和封号问题。🚀"
+slug: tiktok-bandwagon-verizon-setup
+featured: true
+draft: false
 tags:
   - VPS
   - Tools
   - Streaming
   - Tutorial
+description: "实战记录：如何使用搬瓦工 DC6 机房配合 IPRoyal 定制的 Verizon 0 风控住宅 IP，解决 TikTok 0 播放和封号问题。🚀"
 ---
 
 做跨境电商（特别是 [TikTok](https://www.tiktok.com/) 🎵）的朋友都知道，现在风控越来越严。普通的机场节点要么是万人骑的数据中心（Data Center）IP，要么速度慢得像蜗牛 🐌。
@@ -117,5 +121,3 @@ tags:
 ---
 
 > 本文首发于 [Velox 的极客空间](https://222382.xyz)。
-
----
