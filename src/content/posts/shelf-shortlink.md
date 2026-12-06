@@ -215,7 +215,7 @@ npx wrangler dev --config wrangler.deploy.toml
 
 ```bash
 npx wrangler delete --config wrangler.deploy.toml
-npx wrangler kv namespace delete --namespace-id 填入你的 KV_ID
+npx wrangler kv namespace delete --namespace-id 填入你的KV_ID
 npx wrangler d1 delete shelf --config wrangler.deploy.toml
 ```
 
