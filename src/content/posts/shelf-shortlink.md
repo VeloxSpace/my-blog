@@ -44,7 +44,7 @@ Shelf 就干两件事：**把长网址转成自定义短链接，发给朋友或
 
 不用把真实 ID 写进仓库——`wrangler.toml` 里只有占位符，真实 ID 走变量，部署脚本在部署时自动填进去、建表、部署。
 
-### Git 集成 （方式一）
+### 方式一、Git 集成 
 
 全部在网页上操作。
 
@@ -102,10 +102,11 @@ Windows PowerShell：
 
 推完 Cloudflare 会自动重新部署，几十秒后打开网址就是新版。
 
-部署完去 **Settings → Bindings** 看一眼，正常情况下 D1（`DB`）和 KV（`KV`）已经自动加上了。要是没有，就手动加：**Add binding → D1 database → `DB` → `shelf`**，和 **Add binding → KV namespace → `KV` → `shelf`**。
+>部署完去 **Settings → Bindings** 看一眼，正常情况下 D1（`DB`）和 KV（`KV`）已经自动加上了。要是没有，就手动加：**Add binding → D1 database → `DB` → `shelf`**，和 **Add binding → KV namespace → `KV` → `shelf`**。
+
 ---
 
-### Wrangler CLI（方式二、本地 Node.js 部署）
+### 方式二、Wrangler CLI（本地 Node.js 部署）
 
 >这种方式不用 Fork 仓库，直接拉原仓库就行
 
