@@ -40,7 +40,7 @@ Shelf 就干两件事：**把长网址转成自定义短链接，发给朋友或
 * **导出导入**：一键导出全部链接为 JSON，批量导入一次完成。
 * **不记点击统计**：特意删掉的，爬虫和测试占大多数，数字没意义；token 只保护后台和接口，短链跳转不设防。
 
-## 部署步骤 （ 两种方式 ）
+## 部署步骤 （两种方式）
 
 不用把真实 ID 写进仓库——`wrangler.toml` 里只有占位符，真实 ID 走变量，部署脚本在部署时自动填进去、建表、部署。
 
@@ -145,7 +145,7 @@ npx wrangler kv namespace create KV
 
 #### 4. 设置环境变量并执行首次部署
 
-> 注意：**一定要先运行 `npm run deploy`，再写 `ADMIN_TOKEN` 密钥。** 因为首次部署前 Cloudflare 上还没有 `shelf` 这个 Worker，而且仓库里的 `wrangler.toml` 写的是占位符，`npm run deploy` 会生成填入真实 ID 的 `wrangler.deploy.toml`（已被 `.gitignore` 忽略，不会提交进仓库）、自动跑完 `migrations/0001_init.sql` 建表并把 Worker 部署上线。
+> 注意：**一定要先运行 `npm run deploy`，再写 `ADMIN_TOKEN` 密钥**。因为首次部署前 Cloudflare 上还没有 `shelf` 这个 Worker，而且仓库里的 `wrangler.toml` 写的是占位符，`npm run deploy` 会生成填入真实 ID 的 `wrangler.deploy.toml`（已被 `.gitignore` 忽略，不会提交进仓库）、自动跑完 `migrations/0001_init.sql` 建表并把 Worker 部署上线。
 
 **Windows PowerShell：**
 
@@ -215,7 +215,7 @@ npx wrangler dev --config wrangler.deploy.toml
 
 ```bash
 npx wrangler delete --config wrangler.deploy.toml
-npx wrangler kv namespace delete --namespace-id 填入你的 KV ID
+npx wrangler kv namespace delete --namespace-id 填入你的 KV_ID
 npx wrangler d1 delete shelf --config wrangler.deploy.toml
 ```
 
