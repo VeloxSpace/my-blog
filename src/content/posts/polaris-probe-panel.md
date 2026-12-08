@@ -401,40 +401,6 @@ systemctl restart polaris-agent.service
 
 ---
 
-## 六、改密码 🔑
-
-装好之后想换面板密码，不用重装，也别跑 `setup-secrets.sh`——它会把 Turnstile、隧道、Telegram 那些密钥全重写一遍。只换密码的话，只动 `secrets/admin-password-hash` 这一个文件。
-
-先拿个新密码。想要随机串的话，Windows PowerShell 里跑这句，生成 64 位：
-
-```powershell
-[guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
-```
-
-密码最少 `14` 位。拿到新密码后，到面板机（`/opt/Polaris`，root 身份）跑这段，输两遍新密码：
-
-```bash
-cd /opt/Polaris
-python3 - <<'PY'
-import base64, getpass, hashlib, secrets
-p = getpass.getpass('New password: ')
-p2 = getpass.getpass('Confirm new password: ')
-assert p == p2 and len(p) >= 14, 'Passwords must match and be at least 14 characters'
-salt = secrets.token_bytes(16)
-d = hashlib.pbkdf2_hmac('sha256', p.encode(), salt, 310000, dklen=32)
-e = lambda v: base64.urlsafe_b64encode(v).decode().rstrip('=')
-open('secrets/admin-password-hash', 'w').write(f'pbkdf2_sha256:310000:{e(salt)}:{e(d)}\n')
-print('Hash written.')
-PY
-chown root:10001 secrets/admin-password-hash
-chmod 440 secrets/admin-password-hash
-docker compose up -d --force-recreate polaris
-```
-
-跑完用新密码登一次就行，旧密码马上失效。不用拉取、不用重建镜像，只重建容器。
-
----
-
 ## 写在最后 🌟
 
 装好之后日常就很简单：打开面板，看一眼节点在不在线、CPU、内存、流量、到期、三网延迟，有离线、额度、到期提醒 `Telegram` 会直接发过来，不用经常 `SSH` 上去查。

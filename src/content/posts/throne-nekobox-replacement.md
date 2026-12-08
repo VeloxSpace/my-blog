@@ -12,7 +12,7 @@ tags:
   - sing-box
   - 网络分流
   - 隐私安全
-description: NekoBox 1.4.2 是最后一版，Throne for Android 与它并存试用。实测：三条 TCP 节点测速报 EOF / connection reset，根因是预设里多路复用默认开启，关掉预设再更新订阅就通；另附 8 条路由配置档，一键导入。
+description: NekoBox 1.4.2 是最后一版，Throne for Android 与它并存试用。实测：聚合链接五条全通，TCP XHTTP 三条在 Xray 核下也通，sing-box + Xray 双核都通；注意预设里多路复用默认开启，关掉再更新订阅；另附 8 条路由配置档，一键导入。
 ---
 
 NekoBox 作者 MatsuriDayo 在 2026-11-21 归档了项目，1.4.2 是最后一版。sing-box 本体还在更新，客户端不跟进内核版本，迟早会掉队。
@@ -25,33 +25,37 @@ NekoBox 作者 MatsuriDayo 在 2026-11-21 归档了项目，1.4.2 是最后一�
 
 ---
 
-## 一、实测结果：UDP 通，TCP 挂
+## 一、实测结果：全通
 
-聚合链接导进来，先测了五条：
+聚合链接导进来，先测了五条，全通：
 
 - Hy2 跳端口、TUIC v5：通，测速正常
-- SS-2022、VLESS-gRPC、VMess-Argo：测速报 `connection reset by peer` / `EOF`，不通
+- SS-2022、VLESS-gRPC、VMess-Argo：通，测速正常
 
-但这三条在 NekoBox 上全通，在 v2rayN 上也通，上传也有数值，节点本身没问题。
+这五条在 NekoBox 上也通，节点本身没问题，Throne 这边一样能用。
 
-## 二、真因：每个节点里单独开着多路复用
+## 二、注意：多路复用默认开启
 
-先排掉的说法，都不对：
+只提醒一点，导入之前先看预设：**「设置 → 预设」里多路复用（Multiplex）的默认开启别开着。**
 
-- uTLS 指纹从 `chrome` 改回默认，还是不通
-- 服务模式改成仅代理、浏览器走 SOCKS5 `127.0.0.1:2080`，还是不通，TUN 不是问题
-- 换 Xray 核心那步还没走到，找到真因就不用换了
-
-最后找到的根因在预设里：**「设置 → 预设」里多路复用（Multiplex）的默认开启是开着的，导入的节点就跟着开。SS-2022、VLESS-gRPC、VMess-Argo 各自的编辑页里开关都是开着的，逐个关掉，三条立刻全通。**
+它是开着的时候，导入的节点就跟着开。SS-2022、VLESS-gRPC、VMess-Argo 各自的编辑页里开关都是开着的，TCP 三条会报 `connection reset by peer` / `EOF`，测速不通。逐个关掉，三条立刻全通。
 
 **注意两点：**
 
-1. 「设置 → 预设」里把多路复用配置的默认开启关掉，再更新一次订阅，节点就不会再自动打开多路复用，实测就是这样。不要再打开它，不然 TCP 又不通。
-2. Hy2、TUIC 是 UDP，不走多路复用，所以没受影响。这正好对上只有 TCP 三条挂的现象。
+1. 「设置 → 预设」里把多路复用配置的默认开启关掉，再更新一次订阅，节点就不会再自动打开多路复用，实测就是这样。不要再打开它，不然 TCP 不通。
+2. Hy2、TUIC 是 UDP，不走多路复用，所以不受影响。
+
+## 三、TCP XHTTP 三条：Xray 核下也通，双核通杀
+
+上面五条走的是 sing-box 核，XHTTP 这三条走的是 Xray 核，在 Throne 的分组里测的。
+
+- vless-xhttp-tcp、vless-xhttp-udp、vless-xhttp-argo：全通：
+
+三条下面都标着 `VLESS (Xray)`，就是 Xray 核在跑。sing-box 那五条通，Xray 这三条也通，两个核在同一个客户端里都通，这就是 Throne 双核的好处，不用换客户端就能吃两种核的节点。
 
 ---
 
-## 三、通用与 TUN
+## 四、通用与 TUN
 
 侧边栏「设置 → 通用」：运行模式保持 `VPN`，网络变化 / 睡眠唤醒时重置出站连接开着，「允许应用绕过 VPN」保持关闭。电池优化里把 Throne 设为无限制，后台锁定卡片。
 
@@ -62,7 +66,7 @@ NekoBox 作者 MatsuriDayo 在 2026-11-21 归档了项目，1.4.2 是最后一�
 
 ---
 
-## 四、DNS：保持全局，别改自定义
+## 五、DNS：保持全局，别改自定义
 
 「设置 → DNS」，保持全局 DNS 设置：
 
@@ -77,7 +81,7 @@ NekoBox 作者 MatsuriDayo 在 2026-11-21 归档了项目，1.4.2 是最后一�
 
 ---
 
-## 五、路由：先下 China，再导 8 条配置档
+## 六、路由：先下 China，再导 8 条配置档
 
 ### 1. 直接选 China 下载官方分流
 
@@ -89,7 +93,7 @@ NekoBox 作者 MatsuriDayo 在 2026-11-21 归档了项目，1.4.2 是最后一�
 
 ### 2. 再导 Velox 的 8 条配置档
 
-官方 `Bypass China` 只有分流，没有屏蔽。我把 NekoBox 那边的规则全挪过来了，一共 8 条，顺序就是生效顺序，屏蔽在前，分流在后：
+官方 `Bypass China` 只有分流，没有屏蔽。我自己编辑规则了，一共 8 条，顺序就是生效顺序，屏蔽在前，分流在后：
 
 1. 小米遥测屏蔽：17 条域名，`sec.miui.com` 等，reject
 2. WebRTC 屏蔽：关键词 `stun`、`turn`、`rtc`，reject
@@ -116,13 +120,21 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiVmVsb
 
 ---
 
-## 六、验证
+## 七、验证
 
-1. 连上节点，逐个测速，TCP 三条不再报 EOF / reset。
+1. 连上节点，逐个测速，五条加 XHTTP 三条都通。
 2. 浏览器打开 `browserleaks.com/dns` 和 `browserleaks.com/webrtc`，确认 DNS 没漏本地，WebRTC 没漏真实本地 IP。
 3. 国内 App 打开是直连，海外是代理，日志里看得到 `[direct]` / `[proxy]`。
 
 调完后去「备份与恢复 → 创建备份」，导出 `.thrbackup`，重装、换机都能直接恢复。
+
+---
+
+## 八、声明
+
+这篇只是我自己在 Redmi 上用着合适，Throne 2.1.1、聚合链接那几条节点、我这套 8 条路由，换到你那儿不一定一样。
+
+客户端很多，NekoBox、Hiddify、Husi、v2rayNG 这些各有各的顺手，节点、网络、手机也不一样，结果也会不一样。照着做之前先备份，觉得不合适就换回自己原来那个，不用硬跟。
 
 ---
 
