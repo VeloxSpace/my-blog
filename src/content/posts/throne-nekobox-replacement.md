@@ -1,5 +1,5 @@
 ---
-title: 🚀[实战] NekoBox 停更后，Throne 接班：实测多路复用坑与路由配置
+title: 🚀[实战] NekoBox 停更后，我换Throne：双核通杀与 8 条路由配置
 author: Velox
 pubDatetime: 2026-12-08T00:30:00+08:00
 slug: throne-nekobox-replacement
@@ -10,6 +10,7 @@ tags:
   - Throne
   - NekoBox
   - sing-box
+  - Xray-core
   - 网络分流
   - 隐私安全
 description: NekoBox 1.4.2 是最后一版，Throne for Android 与它并存试用。实测：聚合链接五条全通，TCP XHTTP 三条在 Xray 核下也通，sing-box + Xray 双核都通；注意预设里多路复用默认开启，关掉再更新订阅；另附 8 条路由配置档，一键导入。
@@ -27,12 +28,12 @@ NekoBox 作者 MatsuriDayo 在 2026-11-21 归档了项目，1.4.2 是最后一�
 
 ## 一、实测结果：全通
 
-聚合链接导进来，先测了五条，全通：
+聚合链接导进来，先测了六条，全通：
 
 - Hy2 跳端口、TUIC v5：通，测速正常
-- SS-2022、VLESS-gRPC、VMess-Argo：通，测速正常
+- SS-2022、Vless-gRPC、Vless-reality、VMess-Argo：通，测速正常
 
-这五条在 NekoBox 上也通，节点本身没问题，Throne 这边一样能用。
+这六条在 NekoBox 上也通，节点本身没问题，Throne 这边一样能用。
 
 ## 二、注意：多路复用默认开启
 
@@ -134,7 +135,7 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiVmVsb
 
 这篇只是我自己在 Redmi 上用着合适，Throne 2.1.1、聚合链接那几条节点、我这套 8 条路由，换到你那儿不一定一样。
 
-客户端很多，NekoBox、Hiddify、Husi、v2rayNG 这些各有各的顺手，节点、网络、手机也不一样，结果也会不一样。照着做之前先备份，觉得不合适就换回自己原来那个，不用硬跟。
+安卓客户端很多，NekoBox、Hiddify、Karing、v2rayNG 这些各有各的顺手，节点、网络、手机也不一样，结果也会不一样。照着做之前先备份，觉得不合适就换回自己原来那个，不用硬跟。
 
 ---
 
