@@ -2,7 +2,6 @@
 import type { HTMLAttributes } from "astro/types";
 import Socials from "./Socials.astro";
 import { useTranslations } from "@/i18n";
-import config from "@/config";
 
 type Props = {
   noMarginTop?: boolean;
@@ -12,7 +11,6 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
 
 const t = useTranslations(Astro.currentLocale);
 const currentYear = new Date().getFullYear();
-const { site } = config;
 ---
 
 <footer
@@ -24,7 +22,12 @@ const { site } = config;
   >
     <Socials />
     <div class="my-2 flex flex-col items-center sm:flex-row">
-      <span>{t.footer.copyright} &#169; {currentYear} {site.title}</span>
+      <img
+        src="/logo.png"
+        alt="Velox Logo"
+        class="mb-2 h-10 w-auto sm:mb-0 sm:me-3"
+      />
+      <span>{t.footer.copyright} &#169; {currentYear} VeloxSpace</span>
       <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
       <span>{t.footer.allRightsReserved}</span>
     </div>
