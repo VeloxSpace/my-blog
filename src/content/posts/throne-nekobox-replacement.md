@@ -13,7 +13,7 @@ tags:
   - Xray-core
   - 网络分流
   - 隐私安全
-description: NekoBox 1.4.2 是最后一版，Throne for Android 与它并存试用。实测：聚合链接五条全通，TCP XHTTP 三条在 Xray 核下也通，sing-box + Xray 双核都通；注意预设里多路复用默认开启，关掉再更新订阅；另附 8 条路由配置档，一键导入。
+description: NekoBox 1.4.2 是最后一版，Throne for Android 与它并存试用。实测：聚合链接六条全通，TCP XHTTP 三条在 Xray 核下也通，sing-box + Xray 双核都通；注意预设里多路复用默认开启，关掉再更新订阅；另附 8 条路由配置档，一键导入。
 ---
 
 NekoBox 作者 MatsuriDayo 在 2026-11-21 归档了项目，1.4.2 是最后一版。sing-box 本体还在更新，客户端不跟进内核版本，迟早会掉队。
@@ -126,7 +126,7 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiVmVsb
 
 ## 七、验证
 
-1. 连上节点，逐个测速，五条加 XHTTP 三条都通。
+1. 连上节点，逐个测速，六条加 XHTTP 三条都通。
 2. 浏览器打开 `browserleaks.com/dns` 和 `browserleaks.com/webrtc`，确认 DNS 没漏本地，WebRTC 没漏真实本地 IP。
 3. 国内 App 打开是直连，海外是代理，日志里看得到 `[direct]` / `[proxy]`。
 
