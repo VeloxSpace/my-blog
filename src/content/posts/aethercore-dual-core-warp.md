@@ -67,7 +67,7 @@ AetherCore 刻意不做常驻 Web 后台面板——VPS 上不跑任何多余的
 | 安全梯队 | 代表协议 | 核心定位 |
 | :--- | :--- | :--- |
 | **第一梯队：现代强抗探测主力（9 个）** | `VLESS+TCP+Reality` *(Xray / Sing-box)*、`VLESS+XHTTP+Reality`、`VLESS+XHTTP+TCP`、`VLESS+XHTTP+UDP/H3`、`Hysteria2`、`AnyTLS` / `Any-Reality`、`NaiveProxy` | 日常翻墙主力首选。涵盖 Reality + 固定 `xtls-rprx-vision` 流控（Xray 版可选配后量子 `ML-KEM-768`）、SplitHTTP/XHTTP、动态包长填充的 AnyTLS 系列、带原生 `mport` 端口跳跃的 Hysteria2，以及强制要求 CA 真证书的 NaiveProxy。 |
-| **第二梯队：成熟 TLS + 传输层封装（6 个）** | `VLESS+WS+TLS`、`VLESS+gRPC+TLS`、`VMess+WS+TLS`、`VMess+WS`、`Trojan+TCP+TLS`、`TUIC v5` | 适合接入 Cloudflare Argo 隧道、CDN 中转或多客户端兼容兜底。 |
+| **第二梯队：成熟 TLS + 传输层封装（6 个）** | `VLESS+WS+TLS`、`VLESS+gRPC+TLS`、`VMess+WS+TLS`、`VMess+WS`、`Trojan+TCP+TLS`、`TUIC v5` | 适合多客户端兼容与中转兜底（其中 `WS` 系列支持接入 Cloudflare Argo 隧道，`gRPC`、`Trojan` 与 `TUIC v5` 为直连 TLS，不走 Argo）。 |
 | **第三梯队：纯现代对称加密（2 个）** | `Shadowsocks 2022` *(Xray / Sing-box)* | AEAD-2022 套件，无证书依赖、CPU 开销极低，适合海外低负载互连与前置中转。 |
 | **第四梯队：明文 / 特殊用途（1 个 + 1 特例）** | `Socks5`、`XHTTP security=none` *(未开 ML-KEM)* | **严禁国内公网直连**。之所以保留 `Socks5`，是为了链式代理纯净落地、指纹浏览器或仅本机回环（`127.0.0.1`）转发场景——不仅在面板中挂了红色「明文·慎用」警示，选 `127.0.0.1` 时还会自动跳过防火墙放行并绑定回环地址导出。 |
 
