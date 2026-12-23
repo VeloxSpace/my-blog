@@ -247,9 +247,10 @@ export PATH=$PATH:/usr/local/go/bin
 cd /opt/Polaris
 ```
 
-新加的 VPS：
+新加的 VPS（新机默认可能没装 git，第一行先装上，装过的机器跑了也没事）：
 
 ```bash
+apt-get update && apt-get install -y git
 cd /opt
 git clone https://github.com/VeloxSpace/Polaris
 cd /opt/Polaris
