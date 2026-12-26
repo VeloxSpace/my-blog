@@ -3,8 +3,8 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://222382.xyz/",
-    title: "Velox",
-    description: "Velox 的个人博客",
+    title: "VeloxSpace",
+    description: "VeloxSpace 的个人博客：开源工具与 VPS 折腾实录",
     author: "Velox",
     profile: "https://github.com/VeloxSpace",
     ogImage: "astropaper-og.jpg",

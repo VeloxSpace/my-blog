@@ -1,9 +1,9 @@
 ---
-title: "[优化] Debian 11 开启 BBR：压榨 VPS 的每一滴网络性能"
+title: Debian 11 开启 BBR
 author: Velox
 pubDatetime: 2025-11-22T15:51:00.000+08:00
 slug: enable-bbr-debian11
-featured: true
+featured: false
 draft: false
 tags:
   - VPS
@@ -78,4 +78,4 @@ sudo sysctl -p
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

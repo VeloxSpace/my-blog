@@ -1,5 +1,5 @@
 ---
-title: 🚀[实战] HyperOS 终极脱敏续篇：314 个系统包全扫一遍，又卸载 19 个系统包
+title: HyperOS 脱敏续篇：314 个系统包全扫，再卸载 19 个
 author: Velox
 pubDatetime: 2026-11-06T19:00:00+08:00
 slug: hyperos-telemetry-kill-switch-part-2
@@ -15,7 +15,7 @@ description: 第一篇的续篇。Redmi K50 上用 ADB 把 314 个系统包全�
 
 > ⚠️ **极客免责声明**：本方案仅为个人实战记录与网络架构防侧漏技术探讨。系统级“脱敏”存在一定未知风险（如导致依赖该组件的部分系统自带功能闪退）。操作不当导致的数据丢失、系统死机或变砖，本人概不负责。动手前请确保你清楚自己在敲什么代码！
 
-**本文是第一篇的续篇，先看第一篇再看这篇。第一篇：[🚀[实战] HyperOS 2.0 / 3.0 终极脱敏：免 Root 物理封杀小米内置反诈与遥测](https://222382.xyz/posts/hyperos-telemetry-kill-switch)**
+**本文是第一篇的续篇，先看第一篇再看这篇。第一篇：[HyperOS 2.0 / 3.0 脱敏：免 Root 卸载小米内置反诈与遥测](https://222382.xyz/posts/hyperos-telemetry-kill-switch)**
 
 **第一篇干的是：UI 关门 + NekoBox 17 条黑洞 + 卸载 4 条、冷冻 1 条。本文干的是：把 314 个系统包全扒出来，复验第一篇有没有复活，再新卸载 6 条，后来又卸 13 条。**
 
@@ -318,10 +318,10 @@ adb shell cmd package install-existing com.miui.wmsvc
 
 **百度、讯飞那 2 条不在上面：它俩在 `/data/app` 里，不是系统包，`install-existing` 不一定能装回，要装回来得从应用商店里重新下载，但也不会是之前的小米定制版，还会在桌面多出个APP图标。**
 
-**第一篇那 6 条的回滚，见第一篇附录：[🚀[实战] HyperOS 2.0 / 3.0 终极脱敏：免 Root 物理封杀小米内置反诈与遥测](https://222382.xyz/posts/hyperos-telemetry-kill-switch)，本文不重复贴。**
+**第一篇那 6 条的回滚，见第一篇附录：[HyperOS 2.0 / 3.0 脱敏：免 Root 卸载小米内置反诈与遥测](https://222382.xyz/posts/hyperos-telemetry-kill-switch)，本文不重复贴。**
 
 **回滚回显本文没实测过，不知道会回什么，别硬编。跑完看回显，有 `Success` / 已装回就是成功了，报 `Failure` 再单独看那一条。**
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。第一篇见：[🚀[实战] HyperOS 2.0 / 3.0 终极脱敏：免 Root 物理封杀小米内置反诈与遥测](https://222382.xyz/posts/hyperos-telemetry-kill-switch)
+> 本文首发于 [VeloxSpace](https://222382.xyz)。第一篇见：[HyperOS 2.0 / 3.0 脱敏：免 Root 卸载小米内置反诈与遥测](https://222382.xyz/posts/hyperos-telemetry-kill-switch)

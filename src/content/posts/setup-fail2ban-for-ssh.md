@@ -3,7 +3,7 @@ title: 配置 Fail2Ban 防止 SSH 暴力破解
 author: Velox
 pubDatetime: 2025-11-21T15:25:00.000+08:00
 slug: setup-fail2ban-for-ssh
-featured: true
+featured: false
 draft: false
 tags:
   - VPS
@@ -91,4 +91,4 @@ sudo apt-get remove --purge fail2ban -y
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

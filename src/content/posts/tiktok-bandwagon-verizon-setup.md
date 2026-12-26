@@ -1,9 +1,9 @@
 ---
-title: "[实战] 打造 TikTok 顶级运营环境：搬瓦工 CN2 GIA + Verizon 原生 ISP 静态住宅 IP"
+title: TikTok 运营环境：搬瓦工 CN2 GIA + Verizon 住宅 IP
 author: Velox
 pubDatetime: 2026-01-29T18:20:00
 slug: tiktok-bandwagon-verizon-setup
-featured: true
+featured: false
 draft: false
 tags:
   - VPS
@@ -120,4 +120,4 @@ description: "实战记录：如何使用搬瓦工 DC6 机房配合 IPRoyal 定�
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

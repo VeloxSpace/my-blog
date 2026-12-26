@@ -1,5 +1,5 @@
 ---
-title: AetherCore：面向高阶玩家开发的统一双核代理编排与原生 WARP 分流引擎
+title: AetherCore：双核代理部署与原生 WARP 分流
 author: Velox
 pubDatetime: 2026-12-13T18:00:00+08:00
 slug: aethercore-dual-core-warp
@@ -107,5 +107,5 @@ AetherCore 面向运行 `systemd` 的主流 Linux 发行版（`Debian 11/12+`、
 如果你也在寻找一套克制、透明、不瞎折腾宿主机环境、又把现代协议与原生 WARP 分流打磨到位的方案，欢迎去 GitHub 仓库翻看源码与文档，有问题或建议也欢迎在 Telegram 交流。
 
 ---
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。
 

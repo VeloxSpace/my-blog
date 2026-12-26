@@ -1,9 +1,9 @@
 ---
 author: Velo.x
 pubDatetime: 2026-01-18T12:00:00Z
-title: 博客重生指南：从零配置 Git 到日常推送（全流程保姆级教程）
+title: 博客重生指南：从零配置 Git 到日常推送
 postSlug: git-full-guide
-featured: true
+featured: false
 draft: false
 tags:
   - 教程
@@ -195,6 +195,6 @@ git config --global --unset https.proxy
 
 ---
 
-> **💡 提示：** > 本文首发于我的个人博客 **[Velox 的极客空间](https://222382.xyz)**。
+> **💡 提示：** > 本文首发于 **[VeloxSpace](https://222382.xyz)**。
 
 ---

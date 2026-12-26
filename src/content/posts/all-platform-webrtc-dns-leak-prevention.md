@@ -1,9 +1,9 @@
 ---
-title: 🚀[实战] 全端封杀 DNS 与 WebRTC 泄露：PC / iOS / Android TUN 模式实战
+title: PC / iOS / Android 封堵 DNS 与 WebRTC 泄露：TUN 模式实战
 author: Velox
 pubDatetime: 2026-03-27T18:00:00+08:00
 slug: all-platform-webrtc-dns-leak-prevention
-featured: true
+featured: false
 draft: false
 tags:
   - 节点架构
@@ -242,4 +242,4 @@ DOMAIN-KEYWORD,turn,REJECT
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

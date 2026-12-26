@@ -1,9 +1,9 @@
 ---
-title: 🚀[实战] HyperOS 2.0 / 3.0 终极脱敏：免 Root 物理封杀小米内置反诈与遥测
+title: HyperOS 2.0 / 3.0 脱敏：免 Root 卸载小米内置反诈与遥测
 author: Velox
 pubDatetime: 2026-10-20T18:00:00+08:00
 slug: hyperos-telemetry-kill-switch
-featured: true
+featured: false
 draft: false
 tags:
   - 极客防御
@@ -328,4 +328,4 @@ adb shell cmd package install-existing com.qualcomm.qti.services.systemhelper
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

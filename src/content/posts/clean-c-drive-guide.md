@@ -1,9 +1,9 @@
 ---
-title: "电脑 C 盘又红了？这几个“吃硬盘”的隐形杀手，删了就能腾出几十 G"
+title: Windows C 盘瘦身：AppData 里占空间的目录
 author: Velox
 pubDatetime: 2024-09-19T20:30:00.000+08:00
 slug: clean-c-drive-guide
-featured: true
+featured: false
 draft: false
 tags:
   - Windows
@@ -109,4 +109,4 @@ powercfg /h off
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

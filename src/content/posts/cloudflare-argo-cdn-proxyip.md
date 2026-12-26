@@ -1,9 +1,9 @@
 ---
-title: "混合边缘架构解析：Cloudflare CDN、Argo Tunnel 与双活高可用代理网络"
+title: 混合边缘架构：Cloudflare CDN、Argo Tunnel 与双活代理网络
 author: Velox
 pubDatetime: 2026-09-18T20:00:00+08:00
 slug: cloudflare-argo-cdn-proxyip
-featured: true
+featured: false
 draft: false
 tags:
   - Cloudflare
@@ -131,4 +131,4 @@ Hysteria2 / TUIC 是原生 UDP 协议，不能走 Argo Tunnel，只能直连。�
 除 Cloudflare 体系外，中转 / 链式代理也是常见的兜底手段：当直连 IP 被墙或被 QoS 限速时，在中间加一台 SOCKS5 中转 VPS，流量经中转再到节点或目标，可以换条路绕开拥塞，起到降低延迟、提速的效果。反代 IP 是 L4 的 TCP 转发，SOCKS5 是 L5 的代理协议，两者目的相同，层不同。
 
 ---
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

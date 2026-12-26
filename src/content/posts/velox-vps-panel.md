@@ -1,5 +1,5 @@
 ---
-title: 拒绝吃灰：手搓底层 Bash，开源这套 VPS 全能管理面板
+title: velkeep：纯 Bash 写的 VPS 管理面板
 author: Velox
 pubDatetime: 2026-03-01T12:00:00+08:00
 slug: velox-vps-panel-release

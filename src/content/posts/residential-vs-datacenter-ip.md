@@ -1,9 +1,9 @@
 ---
-title: "做海外业务必读：为什么你的 VPS 访问 TikTok 会被限流？一文看懂“机房IP”与“住宅IP”"
+title: 为什么 VPS 访问 TikTok 会被限流：机房 IP 与住宅 IP
 author: Velox
 pubDatetime: 2025-12-17T10:00:00.000+08:00
 slug: residential-vs-datacenter-ip
-featured: true
+featured: false
 draft: false
 tags:
   - Network
@@ -69,4 +69,4 @@ description: "买了 VPS 却做不了 TikTok？账号刚注册就被封？这可
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

@@ -1,9 +1,9 @@
 ---
-title: "[安全] 终极防盗门：配置 SSH 密钥登录并禁用密码"
+title: SSH 密钥登录并禁用密码
 author: Velox
 pubDatetime: 2025-11-20T17:11:00.000+08:00
 slug: secure-vps-ssh-key-login
-featured: true
+featured: false
 draft: false
 tags:
   - VPS
@@ -141,4 +141,4 @@ mkdir -p ~/.ssh && echo "粘贴你 id_ed25519.pub 里的全部内容" >> ~/.ssh/
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

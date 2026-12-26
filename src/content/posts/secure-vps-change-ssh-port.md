@@ -1,9 +1,9 @@
 ---
-title: "[安全] 拒绝 22 号门：修改 SSH 默认端口防止扫描"
+title: 修改 SSH 默认端口防止扫描
 author: Velox
 pubDatetime: 2025-11-19T21:15:00.000+08:00
 slug: secure-vps-change-ssh-port
-featured: true
+featured: false
 draft: false
 tags:
   - VPS
@@ -82,4 +82,4 @@ _(修改后的样子应该是这样的：)_
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

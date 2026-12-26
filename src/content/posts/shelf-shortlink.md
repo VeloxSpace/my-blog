@@ -1,5 +1,5 @@
 ---
-title: Shelf：用 Cloudflare Workers + D1 打造的轻量短链服务
+title: Shelf：用 Cloudflare Workers + D1 的轻量短链服务
 author: Velox
 pubDatetime: 2026-12-01T23:00:00+08:00
 slug: shelf-shortlink
@@ -258,4 +258,4 @@ Shelf 就是一个轻量短链服务：把长网址转成自定义短链接发�
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

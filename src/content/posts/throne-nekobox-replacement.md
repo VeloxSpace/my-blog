@@ -1,5 +1,5 @@
 ---
-title: 🚀[实战] NekoBox 停更后，我换Throne：双核通杀与 8 条路由配置
+title: NekoBox 停更后换 Throne：双核与 8 条路由配置
 author: Velox
 pubDatetime: 2026-12-08T00:30:00+08:00
 slug: throne-nekobox-replacement
@@ -142,5 +142,5 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiVmVsb
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。
 

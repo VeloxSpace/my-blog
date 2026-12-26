@@ -1,5 +1,5 @@
 ---
-title: ✨[实战] 打造 Polaris 探针Web面板
+title: Polaris：自建服务器探针面板
 author: Velox
 pubDatetime: 2026-10-31T20:00:00+08:00
 slug: polaris-probe-panel
@@ -444,4 +444,4 @@ Polaris 从一开始就不是给多人、多租户做的，就是给自己几台
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。

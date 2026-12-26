@@ -1,9 +1,9 @@
 ---
 author: Velox
 pubDatetime: 2026-02-22T20:00:00Z
-title: 🚀 赛博写作流完全体：用 TG 机器人和 Cloudflare Workers 重构我的 Astro 博客
+title: 用 TG 机器人和 Cloudflare Workers 重构 Astro 博客的发文流程
 postSlug: serverless-astro-tg-workflow
-featured: true
+featured: false
 draft: false
 tags:
   - Astro
@@ -159,6 +159,6 @@ export default {
 
 ---
 
-> 本文首发于 [Velox 的极客空间](https://222382.xyz)。
+> 本文首发于 [VeloxSpace](https://222382.xyz)。
 
 ---
