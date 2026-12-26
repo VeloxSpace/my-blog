@@ -119,14 +119,14 @@ description: "改了端口只是隐身，密钥登录才是把门锁焊死。本
 提醒：虽然 Windows 可能会把它识别成“Microsoft Publisher”文件，别管它，直接用记事本打开。
 
 3. 第二步：暴力“焊入”新系统
-   当你用重装后获得的新密码连入崭新的 Ubuntu 22.04 后，直接执行以下这行“三合一”绝杀指令：
+   当你用重装后获得的新密码连入崭新的 Ubuntu 22.04 后，直接执行下面这行三合一指令：
 
 ```bash
 # 一键创建目录、写入密钥、锁定权限
 mkdir -p ~/.ssh && echo "粘贴你 id_ed25519.pub 里的全部内容" >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys
 ```
 
-4. 第三步：验证与绝杀（禁用密码登录）
+4. 第三步：验证并禁用密码登录
    验证：开个新窗口尝试 ssh root@你的IP，你会发现不再弹密码框，直接秒进！
 
 最后一步：确定密钥生效后，记得回到上一篇教程，将 PasswordAuthentication 修改为 no，彻底封死黑客爆破的可能。
