@@ -3,7 +3,7 @@ title: velkeep：纯 Bash 写的 VPS 管理面板
 author: Velox
 pubDatetime: 2026-03-01T12:00:00+08:00
 modDatetime: 2026-12-26T17:15:00+08:00
-slug: velox-vps-panel-release
+slug: velkeep-vps-panel-release
 featured: true
 draft: false
 tags:
