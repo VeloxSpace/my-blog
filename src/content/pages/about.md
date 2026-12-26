@@ -15,5 +15,5 @@ title: "About"
 
 #### 联系我
 
-如果你有任何问题，欢迎通过以下方式联系：
+如果你有任何问题，欢迎通过点击以下方式联系：
 [![Telegram](https://img.shields.io/badge/Chat_on-Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Velox95)
