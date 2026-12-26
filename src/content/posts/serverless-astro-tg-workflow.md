@@ -24,16 +24,16 @@ description: 放弃传统图床和手动 Git 提交！今天分享我是如何�
 
 ---
 
-## 🛠️ 核心架构：极简且强大
+## 核心架构：极简且强大
 
 我的这套“赛博流水线”由两个核心的 Telegram 机器人构成，它们背后都运行在 Cloudflare 强大的全球 Serverless 网络上：
 
-1.  **🧠 写作助理机器人**：负责接收我的灵感碎片，调用 AI 模型进行润色排版，自动生成带有 Frontmatter 的 Markdown 文件，并直接推送到 GitHub 仓库，触发 [Cloudflare Pages](https://pages.cloudflare.com/) 的自动构建。
-2.  **📸 图床直传机器人**：这是今天刚竣工的重头戏！负责解决最头疼的配图问题。
+1.  **写作助理机器人**：负责接收我的灵感碎片，调用 AI 模型进行润色排版，自动生成带有 Frontmatter 的 Markdown 文件，并直接推送到 GitHub 仓库，触发 [Cloudflare Pages](https://pages.cloudflare.com/) 的自动构建。
+2.  **图床直传机器人**：这是今天刚竣工的重头戏！负责解决最头疼的配图问题。
 
 ---
 
-## ⚡️ 实战展示：只要 1 秒的极速图床体验
+## 实战展示：只要 1 秒的极速图床体验
 
 以前为了给文章配一张图，我要切出编辑器，打开浏览器，访问我的图床主站，拖拽上传，等待，然后复制链接。
 
@@ -42,16 +42,16 @@ description: 放弃传统图床和手动 Git 提交！今天分享我是如何�
 我将我的“文件传输助手”改造成了 R2 直传机器人。我把截图粘贴给它，它背后的 Worker 会瞬间把图片二进制流塞进我的 Cloudflare R2“维洛克斯”存储桶，并利用 R2 的公共加速域名生成链接。
 
 ![Worker 部署代码截图](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1771759137457.jpg)
-_👆 核心魔法：利用 Worker 接收 TG 图片流并直传 R2 存储桶_
+_核心魔法：利用 Worker 接收 TG 图片流并直传 R2 存储桶_
 
 部署完成后，实际体验简直爽到飞起！机器人不仅会秒回一个方便写博客的 Markdown 代码块，Telegram 还会自动抓取链接生成一张超大的实时预览图，安全感拉满！
 
 看看这丝滑的效果：
 
 ![TG 机器人回复效果](/assets/tg-r2-bot-reply.jpg)
-_👆 最终形态：发图即得 Markdown 源码，外带超大预览图_
+_最终形态：发图即得 Markdown 源码，外带超大预览图_
 
-### 💻 附录：核心 Worker 源码
+### 附录：核心 Worker 源码
 
 分享一下我打磨好的 R2 图床机器人的完整 Cloudflare Worker 代码。这段代码实现了“非图片消息静默”、“自动提取最高画质原图”以及“返回纯净版直连链接”的核心功能。
 
@@ -60,7 +60,7 @@ export default {
   async fetch(request, env) {
     // 1. 验证 POST 请求
     if (request.method !== "POST")
-      return new Response("🚀 Velox 的 R2 图床极速通道已就绪！");
+      return new Response("Velox 的 R2 图床极速通道已就绪！");
 
     let update;
     try {
@@ -104,7 +104,7 @@ export default {
       });
 
       // ==========================================
-      // ⚠️ 极其关键：下面这里换成你图床真实的加速域名
+      // 极其关键：下面这里换成你图床真实的加速域名
       const customDomain = "pub-65eb3861e8d64d24a3280e55bd221735.r2.dev";
       // ==========================================
 
@@ -118,7 +118,7 @@ export default {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: chatId,
-            text: `📸 **R2 直传成功！**\n\n🌐 **纯净链接 (长按或右键复制)**：\n${rawUrl}`,
+            text: `**R2 直传成功！**\n\n**纯净链接 (长按或右键复制)**：\n${rawUrl}`,
             parse_mode: "Markdown",
           }),
         }
@@ -131,7 +131,7 @@ export default {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: chatId,
-            text: `❌ 翻车了：${error.message}`,
+            text: `翻车了：${error.message}`,
           }),
         }
       );
@@ -144,7 +144,7 @@ export default {
 
 ---
 
-## 🎉 总结：进入“心流”写作状态
+## 总结：进入“心流”写作状态
 
 现在，我写这篇文章的体验是这样的：
 
@@ -155,7 +155,7 @@ export default {
 
 **一分钟后，你现在看到的这篇文章就自动上线了。**
 
-这就是 Serverless 时代给极客带来的终极自由。不需要维护服务器，不需要繁琐的操作，把一切重复劳动都交给机器人，而我们，只专注于创造价值本身。😎
+这就是 Serverless 时代给极客带来的终极自由。不需要维护服务器，不需要繁琐的操作，把一切重复劳动都交给机器人，而我们，只专注于创造价值本身。
 
 ---
 
