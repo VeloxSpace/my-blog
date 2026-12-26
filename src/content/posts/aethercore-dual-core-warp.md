@@ -25,7 +25,7 @@ description: AetherCore 是我从零设计的双核代理编排引擎：浏览�
 
 我之前先后自己写过闭源和开源的脚本，踩过不少真机坑，也攒了一套自己顺手的工作流。后来干脆把这些积累的实战经验推倒重来，从零设计了一套新的项目——**AetherCore**。
 
-它不是面向纯小白的“傻瓜弹窗面板”，而是一套**为进阶用户与运维向场景打造的统一双核编排控制台与自动化部署引擎**。整套工程只做三件事：**零冗余架构合并、可验证的生产级防呆、以及命令即存档的可逆工作流**。
+它面向愿意自己掌控配置的用户，不是点几下就完事的傻瓜面板。整套东西只做三件事：**双核合并部署、防呆校验、部署记录可导出恢复**。
 
 - **在线编排控制台**：[https://veloxspace.github.io/AetherCore/](https://veloxspace.github.io/AetherCore/)
 - **完整使用手册**：[https://veloxspace.github.io/AetherCore/docs/](https://veloxspace.github.io/AetherCore/docs/)

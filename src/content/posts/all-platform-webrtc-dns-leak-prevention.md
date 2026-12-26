@@ -7,10 +7,10 @@ featured: false
 draft: false
 tags:
   - 节点架构
-  - WebRTC封杀
+  - WebRTC
   - DNS泄露
-  - 极客防御
-description: 彻底解决 WebRTC 与 DNS 泄露。从底层重构 PC、iOS、Android 代理配置，利用 TUN 模式实现全局流量接管。
+  - 隐私防护
+description: PC、iOS、Android 三端封堵 WebRTC 与 DNS 泄露：用 TUN 模式接管流量，附各端配置与验证方法。
 ---
 
 在做 TikTok、Amazon 测评或跨境电商时，即使使用顶级静态住宅 IP，只要 **WebRTC** 或 **DNS** 泄露，真实 IP 仍会暴露，账号极易被关联风控。

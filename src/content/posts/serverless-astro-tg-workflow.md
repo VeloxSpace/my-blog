@@ -10,11 +10,11 @@ tags:
   - Serverless
   - Telegram
   - Cloudflare
-  - 极客折腾
-description: 放弃传统图床和手动 Git 提交！今天分享我是如何利用 Serverless 魔法，把我的 Astro 博客打造成只需 Ctrl+V 就能一键配图发文的“赛博生产力流水线”。
+  - 博客
+description: 不用图床网页、不用手动 Git 提交：用两个 Telegram 机器人和 Cloudflare Workers 给 Astro 博客配图发文，粘贴图片即可。
 ---
 
-> 还在手动 git add/commit/push？还在打开网页拖拽上传图片？大人，时代变了！今天分享我是如何利用 Serverless 魔法，把我的 [Astro](https://astro.build/) 博客打造成一个全自动化的“赛博生产力流水线”。
+> 这篇记录我怎么用两个 Telegram 机器人和 Cloudflare Workers，把 [Astro](https://astro.build/) 博客的配图发文做成自动的，不用再手动 git add/commit/push，也不用打开图床网页拖拽上传。
 
 我无法忍受写博客时任何打断心流的摩擦力。传统的博客工作流（写 Markdown -> 打开图床网页传图 -> 复制链接 -> 回到编辑器粘贴 -> 手动 Git 推送）简直是灵感杀手。
 
@@ -26,7 +26,7 @@ description: 放弃传统图床和手动 Git 提交！今天分享我是如何�
 
 ## 核心架构：极简且强大
 
-我的这套“赛博流水线”由两个核心的 Telegram 机器人构成，它们背后都运行在 Cloudflare 强大的全球 Serverless 网络上：
+这套流程由两个 Telegram 机器人构成，运行在 Cloudflare Workers 上：
 
 1.  **写作助理机器人**：负责接收我的灵感碎片，调用 AI 模型进行润色排版，自动生成带有 Frontmatter 的 Markdown 文件，并直接推送到 GitHub 仓库，触发 [Cloudflare Pages](https://pages.cloudflare.com/) 的自动构建。
 2.  **图床直传机器人**：这是今天刚竣工的重头戏！负责解决最头疼的配图问题。
@@ -94,7 +94,7 @@ export default {
       );
       const imgBuffer = await imgRes.arrayBuffer();
 
-      // 5. 生成极客时间戳文件名
+      // 5. 生成时间戳文件名
       const fileExt = filePath.split(".").pop() || "png";
       const fileName = `blog-img-${Date.now()}.${fileExt}`;
 
