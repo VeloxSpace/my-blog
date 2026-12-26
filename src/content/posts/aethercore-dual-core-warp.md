@@ -32,6 +32,9 @@ description: AetherCore 是我从零设计的双核代理编排引擎：浏览�
 - **GitHub 开源仓库**（GPL-3.0）：[https://github.com/VeloxSpace/AetherCore](https://github.com/VeloxSpace/AetherCore)
 - **Telegram 交流**：[@Velox95](https://t.me/Velox95)
 
+![AetherCore 配置向导](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1798295459575.jpg)
+*AetherCore 向导第一步：四个场景预设选一个填好大半，右侧实时拓扑摘要，检查通过可直接生成部署命令。*
+
 ---
 
 ## 一、核心架构：纯静态前端编排 + 单实例双核合并

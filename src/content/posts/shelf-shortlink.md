@@ -22,6 +22,9 @@ Shelf 就干两件事：**把长网址转成自定义短链接，发给朋友或
 
 **[Shelf](https://github.com/VeloxSpace/Shelf)**
 
+![Shelf 主页](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1798295135839.jpg)
+*Shelf 主页，六个核心功能：短链跳转、导入导出、自定义与随机短码、链接过期，全部跑在 Cloudflare 边缘。*
+
 ## 技术选型与结构
 
 整体代码量不大，核心逻辑都在 `src/` 目录下：

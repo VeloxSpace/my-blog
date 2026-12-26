@@ -21,8 +21,8 @@ velkeep 是我给自己 VPS 写的终端管理面板，原名 Velox-VPS-Panel，
 
 **[VeloxSpace/velkeep](https://github.com/VeloxSpace/velkeep)**
 
-![velkeep 面板主菜单](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1774342949638.jpg)
-*velkeep 面板主菜单，常用运维入口都在一屏里。*
+![velkeep 面板主菜单](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1798293881249.jpg)
+*velkeep 面板主菜单，23 个功能分五组，输编号进入。*
 
 ---
 

@@ -20,7 +20,8 @@ description: 用 Go 标准库做的私有 VPS 监控台，单管理员、探针�
 - 协议：AGPL-3.0
 - 作者：Velox
 
-![登录页](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1793466402708.jpg)
+![Polaris 面板总览](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1798295603328.jpg)
+*Polaris 面板总览，三台 VPS 在线状态、CPU 与流量一屏看全，10 秒刷新。*
 
 ---
 
@@ -65,14 +66,11 @@ description: 用 Go 标准库做的私有 VPS 监控台，单管理员、探针�
 
 ---
 
-![UI 展示页](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1793521231105.jpg)
+![Polaris 节点详情](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1798295633633.jpg)
+*节点详情：三网延迟与丢包、到期日、月流量额度、24 小时趋势曲线。*
 
-<div style="display:flex;gap:12px;">
-<img src="https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1793467451843.jpg" alt="手机总览" style="width:50%;">
-<img src="https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1793467497323.jpg" alt="手机节点详情" style="width:50%;">
-</div>
 
-> UI 展示页是节点总览，上面一张是PC局部浏览图，下面两张是手机上的样子：左边是手机总览，右边是点进单个节点后的手机节点详情，CPU、内存、下行、上行、VPS 详情、三网 TCP 建连延迟都在里面.
+> 上面两张是 PC 面板：第一张节点总览，第二张节点详情，CPU、内存、下行、上行、VPS 详情、三网 TCP 建连延迟都在里面。手机上打开是同样的卡片排布。
 
 ## 手机：加到主屏幕
 
