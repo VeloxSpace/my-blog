@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+@import "rehype-callouts/theme/obsidian";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+  * {
+    @apply border-border outline-accent/75;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+  a,
+  button,
+  #main-content {
+    @apply outline-offset-1 outline-accent focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility max-w-app {
+  @apply max-w-3xl;
+}
+
+@utility app-layout {
+  @apply mx-auto w-full max-w-app px-4;
+}
+
+@utility active-nav {
+  @apply underline decoration-wavy decoration-2 underline-offset-8;
+}
+
+:target {
+  scroll-margin-block: 1rem;
+}
+
+/* Velox custom: larger base font + CJK mono fallbacks */
+:root {
+  --default-mono-font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", monospace;
+}
+
+@layer base {
+  html {
+    font-size: 20px;
+  }
+  h1 {
+    @apply mt-2 mb-6 text-4xl font-extrabold;
+  }
+  h2 {
+    @apply mt-8 mb-4 text-3xl font-bold;
+  }
+  h3 {
+    @apply mt-6 mb-2 text-2xl font-bold;
+  }
+  /* Article links: no underline, accent on hover */
+  .prose a {
+    @apply no-underline transition-colors hover:text-accent;
+  }
+}
+
+/* Footer social icons: accent + slight grow on hover */
+footer a {
+  @apply text-foreground transition-all duration-300;
+}
+
+footer a:hover {
+  @apply scale-110 text-accent;
+}
