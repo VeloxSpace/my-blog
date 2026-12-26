@@ -2,6 +2,7 @@
 title: velkeep：纯 Bash 写的 VPS 管理面板
 author: Velox
 pubDatetime: 2026-03-01T12:00:00+08:00
+modDatetime: 2026-12-26T17:15:00+08:00
 slug: velox-vps-panel-release
 featured: true
 draft: false
@@ -11,79 +12,69 @@ tags:
   - 开源项目
   - 运维脚本
   - Github
-description: 玩 VPS 的尽头是对 Linux 底层的掌控。Velox 将 SSH 审计、资产备份克隆、代理核心管控、证书预警与网络排障压进一套纯 Bash 面板，支持跨机搬家与 Telegram 告警。
+description: velkeep 是我自用的 VPS 管理面板，纯 Bash、单文件、零常驻。SSH 审计告警、资产备份跨机恢复、流媒体解锁检测、证书与系统维护收在一个终端菜单里，Ubuntu / Debian 可用。
 ---
 
-玩 VPS 的尽头是什么？无休止重装、满地零散脚本，还是换机熬夜迁移？
+velkeep 是我给自己 VPS 写的终端管理面板，原名 Velox-VPS-Panel，2026 年 12 月改名 velkeep。纯 Bash、单文件、没有常驻进程，装完输 `vk` 打开（`velkeep` 全名和旧命令 `velox` 也行）。
 
-都不对。**真正省事的，是把日常运维收进一套能直接动系统的工具里。**
+项目在 GitHub 开源：
 
-市面上很多脚本只能看 CPU、测网速。真遇到 SSH 被扫、节点假死、新机要 1:1 搬配置时，探针帮不上忙。Velox 就是冲着这些痛点写的：纯 Bash、无常驻 Web 面板、装完敲 `velox` 即可用。
+**[VeloxSpace/velkeep](https://github.com/VeloxSpace/velkeep)**
 
-项目已在 GitHub 开源，欢迎 Star：
-
-**[Velox-VPS-Panel](https://github.com/VeloxSpace/Velox-VPS-Panel)**
-
-![Velox 面板功能预览](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1774342949638.jpg)
+![velkeep 面板主菜单](https://pub-65eb3861e8d64d24a3280e55bd221735.r2.dev/blog-img-1774342949638.jpg)
+*velkeep 面板主菜单，常用运维入口都在一屏里。*
 
 ---
 
 ## 它能干什么
 
-不是单纯监控，而是**运维 + 容灾**一体的终端面板。下面几块是用得最多的：
+不是探针，是直接动系统的运维工具。常用的是这几块：
 
-### 1. SSH 审计与登录告警
+### SSH 审计与登录告警
 
-- 从日志里揪爆破 IP，支持拉黑
+- 从日志里揪爆破 IP，支持拉黑，Bash 防爆破 / Fail2Ban
 - 查看当前 SSH 会话，异常连接可踢出
-- 一键部署 Telegram 登录 / 开机告警；发信时尽量走物理网卡，减少被 WARP 带跑导致漏报
+- 一键部署 Telegram 登录 / 开机告警
 
-### 2. 资产打包与跨机克隆
+### 备份与跨机恢复
 
-- 打包节点配置、面板数据、Acme 证书等关键路径
-- 可选加密包裹；新机执行 `velox restore` 解包覆盖并拉起相关服务
-- 适合换机、重装后快速恢复，而不是从头再配一遍
+- 扫端口和大文件，选资产打包（节点配置、面板数据、Acme 证书等），可选加密
+- 新机执行 `vk restore` 解包恢复并拉起相关服务，换机不用从头配
 
-### 3. 代理与网络
+### 网络与代理周边
 
-- 统一查看 / 管控常见核心（如 Sing-box、Xray、Mihomo 等）状态与监听端口
-- WARP / Argo 出站探测（含 IPv4 / IPv6）
-- BBR 与系统网络参数调优
-- 线路质量：NextTrace 回程 / 去程辅助排障
-- IP 纯净度、订阅与节点相关辅助（以面板实际菜单为准）
+- 流媒体 / AI 解锁检测：菜单 11 号自动拉我另一个项目 [VeloxUnlock](https://github.com/VeloxSpace/VeloxUnlock) 的最新版，原生与 WARP 出口对比，IPv4 / IPv6 分开测
+- WARP / Argo 状态查看（只看不部署，不干预节点本身）
+- NextTrace 回程 / 去程排障，BBR 与 TCP/UDP 参数调优
 
-### 4. 证书与系统维护
+### 证书与系统维护
 
-- Acme 证书列表、强制续签；可选到期 Telegram 预警
-- 常规系统更新与（在合适虚拟化环境下）内核相关维护入口
-- 流量统计与阈值预警、核心存活哨兵等可选雷达
+- Acme 证书列表与续签
+- 系统更新、日志/缓存清理，包管理自动识别 apt / dnf / yum
+- vnstat 流量统计与阈值 Telegram 报警
 
-交互上做了基本防呆：非法输入尽量拦在菜单层，避免直接把错误写进系统配置。包管理会按环境识别 `apt` / `yum` / `dnf`。
+输入有格式校验，非法输入拦在菜单层；危险操作才二次确认，提示都是大白话，输 0 返回。
 
 ---
 
 ## 一键安装
 
-建议在 VPS 上使用 root 执行：
+在 VPS 上用 root 执行：
 
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/VeloxSpace/Velox-VPS-Panel/main/install.sh)
+bash <(curl -sL https://raw.githubusercontent.com/VeloxSpace/velkeep/main/install.sh)
 ```
 
-安装成功后，任意时候输入：
-
-```bash
-velox
-```
-
-即可打开面板。卸载入口在面板内的 `U` 选项，按提示清理即可。
+装完输 `vk` 打开面板。卸载在主菜单按 `U`，只删面板和它自己的定时任务，vnstat 历史、Swap、主机名和你自己的定时任务默认保留。
 
 ---
 
 ## 写在最后
 
-Velox 一直在按实机使用迭代：异步菜单、双栈 WARP 探测、核心管控、证书预警、线路雷达等，都是后面一点点加进去的。脚本会继续改，以仓库为准。
+velkeep 是我实机天天在用的工具，功能都是自己踩坑后加的，还在持续迭代，以仓库为准。帮你省过搬家或排障时间的话，去仓库点个 Star 就是最大支持；有想法或 Bug 欢迎开 Issue。
 
-若帮你省过搬家或排障时间，去仓库点个 **Star** 就是最大支持。有想法或 Bug 欢迎开 Issue。
+**[项目主页：VeloxSpace/velkeep](https://github.com/VeloxSpace/velkeep)**
 
-**[项目主页：Velox-VPS-Panel](https://github.com/VeloxSpace/Velox-VPS-Panel)**
+---
+
+本文首发于 [VeloxSpace](https://222382.xyz)
