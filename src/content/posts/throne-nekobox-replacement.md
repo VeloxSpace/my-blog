@@ -138,7 +138,7 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiVmVsb
 
 这篇只是我自己在 Redmi 上用着合适，Throne 2.1.1、聚合链接那几条节点、我这套 8 条路由，换到你那儿不一定一样。
 
-安卓客户端很多，NekoBox、Hiddify、Karing、v2rayNG 这些各有各的顺手，节点、网络、手机也不一样，结果也会不一样。照着做之前先备份，觉得不合适就换回自己原来那个，不用硬跟。
+安卓客户端很多，Sing-box、Hiddify、Karing、v2rayNG 这些各有各的顺手，节点、网络、手机也不一样，结果也会不一样。照着做之前先备份，觉得不合适就换回自己原来那个，不用硬跟。
 
 ---
 
