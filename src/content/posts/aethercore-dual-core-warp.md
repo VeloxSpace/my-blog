@@ -46,7 +46,7 @@ AetherCore 刻意不做常驻 Web 后台面板——VPS 上不跑任何多余的
 - **Xray-core**（`ac-xray`）：所有勾选的 Xray 协议自动合流至同一份 `/etc/aethercore/xray.json`
 - **Sing-box**（`ac-singbox`）：所有勾选的 Sing-box 协议自动合流至同一份 `/etc/aethercore/sing-box.json`
 
-无论勾选 2 个协议还是 18 个协议全开，同一内核永远只有一个进程。再配合纯前端生成的紧凑配置参数（`AC_CFG`）与服务器端轻量 Python/Bash 引擎（`apply_cfg.py` + `aether` CLI），部署结果高度确定、可预期。
+无论勾选 2 个协议还是 18 个协议全开，同一内核永远只有一个进程。只勾一个内核的协议时，另一个内核根本不下载、不安装，`aether update` / `upgrade` 也自动跳过它，小内存机器不背没用的包袱。再配合纯前端生成的紧凑配置参数（`AC_CFG`）与服务器端轻量 Python/Bash 引擎（`apply_cfg.py` + `aether` CLI），部署结果高度确定、可预期。
 
 ---
 
